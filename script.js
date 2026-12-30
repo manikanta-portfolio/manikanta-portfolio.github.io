@@ -149,7 +149,7 @@ let on = !still;
 const queue = [], cursors = [];
 if (on) P.cursors.slice(0, innerWidth < 820 ? 5 : 10).forEach((name, i) => {
   const e = add("cur idle"); e.style.setProperty("--k", COLORS[i % COLORS.length]);
-  e.innerHTML = `<svg viewBox="0 0 16 16"><path d="M1 1l14 5.5-6 2.4L6.5 15z"/></svg><div><b>${esc(name)}</b><span></span></div>`;
+  e.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 1.5v18l4.7-4.4 3 7 3.6-1.5-3-6.9h6.6z"/></svg><div><b>${esc(name)}</b><span></span></div>`;
   const side = i % 2 ? innerWidth + 60 : -90;
   cursors.push({ e, say: $("span", e), x: side, y: Math.random() * innerHeight, tx: side, ty: innerHeight / 2, next: 0, job: null, gx: 0, gy: 0 });
 });

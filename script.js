@@ -223,10 +223,11 @@ function idleSelect(now) {
 
 // Idle cursors keep off anything people read.
 const READ = "h1,h2,h3,p,li,dl,a,button,blockquote,cite,form,.intro,.stats,.card,.job,.when,.top>div,.pcard,.kicker,figure figcaption";
-const covers = (x, y) => [[2, 2], [20, 24], [60, 24], [100, 24], [60, 36]].some(p => document.elementFromPoint(x + p[0], y + p[1])?.closest(READ));
+const onFace = (x, y) => { const r = $(".portrait img")?.getBoundingClientRect(); return !!r && x < r.left + r.width * .56 && x + 100 > r.left + r.width * .27 && y < r.top + r.height * .38 && y + 45 > r.top; };
+const covers = (x, y) => onFace(x, y) || [[2, 2], [20, 24], [60, 24], [100, 24], [60, 36]].some(p => document.elementFromPoint(x + p[0], y + p[1])?.closest(READ));
 function rest(c) {
   for (let i = 0; i < 14; i++) {
-    const x = innerWidth * (.02 + Math.random() * .88), y = innerHeight * (.12 + Math.random() * .8);
+    const x = Math.min(innerWidth * (.02 + Math.random() * .88), innerWidth - 30 - $("b", c.e).offsetWidth), y = innerHeight * (.12 + Math.random() * .8);
     if (!covers(x, y)) { c.tx = x; c.ty = y; return; }
   }
   c.tx = Math.random() < .5 ? -130 : innerWidth + 20; c.ty = innerHeight * Math.random(); // no free space: wait off screen

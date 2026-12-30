@@ -245,7 +245,7 @@ footer{border-top:1px solid var(--line);padding:46px var(--pad) 26px;margin-top:
  .nav a{padding:7px 10px;font-size:13px}.nav .brand{width:30px;height:30px;margin-right:2px}
  .hero{min-height:640px}.word{height:25vh}
  .portrait{height:62%;width:100%;bottom:21%}
- .portrait figure{height:auto;width:100%;max-width:560px}.portrait blockquote{display:none}
+ .portrait figure{height:auto;width:100%;max-width:560px;translate:8.7% 0}.portrait blockquote{display:none}
  .hero::after{height:62%;background:linear-gradient(transparent 22%,color-mix(in srgb,var(--bg) 88%,transparent) 46%,var(--bg) 56%,var(--bg) 80%,transparent)}
  .intro{bottom:134px;max-width:none;right:var(--pad)}
  .intro h1{font-size:clamp(40px,12vw,64px)} .intro .tag{max-width:none}.metric{aspect-ratio:2/1}
